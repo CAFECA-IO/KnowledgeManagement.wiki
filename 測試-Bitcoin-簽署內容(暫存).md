@@ -1,0 +1,4 @@
+- txid X
+- inputs 的 script
+  - ripmd160後 前面補0 X
+  - ripmd160後 後面補0 X
