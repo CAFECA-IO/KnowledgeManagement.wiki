@@ -11,3 +11,19 @@
         ffffffff0188130000000000001976a91483b84453884257030c39de0917c1ba0170b16b5d88ac00000000
         ```
         sha256 兩次後拿去簽名 X
+
+## Legacy
+```
+unsignedTx.append(version)
+unsignedTx.append(inputData.sha256().sha256())
+unsignedTx.append(sequenceData.sha256().sha256())
+unsignedTx.append(outpoint)
+unsignedTx.append(scriptCode)
+unsignedTx.append(UnsafeBufferPointer<UInt64>(start: &amount, count: 1))
+unsignedTx.append(nSequence)
+unsignedTx.append(outputData.sha256().sha256())
+unsignedTx.append(locktime)
+unsignedTx.append(UnsafeBufferPointer<UInt32>(start: &hashType, count: 1))
+```
+
+## Withness
