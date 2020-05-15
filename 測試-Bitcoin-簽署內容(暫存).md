@@ -31,6 +31,7 @@ unsignedTx.append(UnsafeBufferPointer<UInt32>(start: &hashType, count: 1))
 
 ## Test
 - testnet faucet: https://bitcoinfaucet.uo1.net
+- transaction decoder: https://live.blockcypher.com/btc/decodetx/
 
 ### constants
 ```
@@ -93,6 +94,7 @@ const SEED = 'a1439af884246ec3b47687ecc7b812734cb253d212da73fbe01040cf8cae03a1e6
       02000000010c31cb1fa49b399a5564d8ae45b4db6a2ec3af60f66b167e836402060e48a9540100000000
       ffffffff0188130000000000001976a91483b84453884257030c39de0917c1ba0170b16b5d88ac00000000
     */
+  ```
 2. Sign transaction
     double sha256 and Sign transaction
 
