@@ -89,7 +89,7 @@ const SEED = 'a1439af884246ec3b47687ecc7b812734cb253d212da73fbe01040cf8cae03a1e6
 
     TX.addOutput('msXRZGkkfBHBqEUpYA9hzcwSuPobrPTqUg', 5000);
 
-    const incompleteTx = TX.buildIncomplete();
+    const incompleteTx = TX.buildIncomplete().toHex();
     /*
       02000000010c31cb1fa49b399a5564d8ae45b4db6a2ec3af60f66b167e836402060e48a9540100000000
       ffffffff0188130000000000001976a91483b84453884257030c39de0917c1ba0170b16b5d88ac00000000
