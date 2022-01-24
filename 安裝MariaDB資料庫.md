@@ -1,0 +1,136 @@
+## Install MariaDB
+
+### Environment
+Ubuntu 20.04 LTS 代號 focal
+
+### 安裝版本
+MariaDB v10.6
+
+#### 1. 新增第三方PPA儲存庫
+```=shell
+sudo apt-get install software-properties-common -y
+sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
+sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://ftp.ubuntu-tw.org/mirror/mariadb/repo/10.6/ubuntu focal main'
+```
+
+#### 2. 安裝MariaDB資料庫
+```=shell
+sudo apt-get update
+sudo apt-get install mariadb-server mariadb-client -y 
+```
+安裝完服務就已經啟動了，可以使用下列語法檢查
+```=shell
+sudo systemctl status mariadb
+```
+讓開機自動啟動MariaDB
+```=shell
+sudo systemctl enable mariadb
+```
+#### 3. 初始設定MariaDB資料庫的安全性
+```=shell
+sudo mysql_secure_installation
+```
+初始化MariaDB會需要回答幾個問題，如下：
+1. Enter current password for root (enter for none):
+   輸入root密碼，預設MariaDB沒有密碼，直接按enter就好了。
+2. Switch to unix_socket authentication [Y/n]
+   切換到unix_socket身份驗證，這是一種在10.4.3版新增的身份驗證方式，沒有強制使用，輸入n。
+3. Change the root password? [Y/n]
+   修改資料庫root帳號密碼，輸入y。
+4. New password:
+   輸入要設定的root帳號密碼
+5. Re-enter new password:
+   再輸入一次輸入要設定的root帳號密碼
+6. Remove anonymous users? [Y/n]
+   移除匿名帳號，輸入y。
+7. Disallow root login remotely? [Y/n]
+   不允許遠端使用root帳號登入，這邊我是輸入n，不過考量安全性應該要輸入y。
+8. Remove test database and access to it? [Y/n]
+   移除測試資料庫與帳號，輸入y。
+9. Reload privilege tables now? [Y/n]
+   重新載入權限設定，輸入y。
+   
+   
+#### 4. 登入MariaDB
+```
+sudo mysql -u <資料庫使用者名稱> -p
+```
+ex: 使用 root 登入
+```
+sudo mysql -u root -p
+```
+
+#### 5. 建立一個新的資料庫
+```=shell
+CREATE DATABASE <資料庫名稱>;
+CREATE USER <資料庫使用者名稱>@localhost IDENTIFIED BY '<密碼>';
+GRANT ALL PRIVILEGES ON <資料庫名稱>.* TO <資料庫使用者名稱>@localhost IDENTIFIED BY '<密碼>';
+FLUSH PRIVILEGES;
+\q
+```
+
+ex:
+```shell=
+CREATE DATABASE TIDEBIT
+CREATE USER 'tidebit'@'localhost' IDENTIFIED BY 'gonkgonh_edit';
+GRANT ALL PRIVILEGES ON TIDEBIT.* TO 'tidebit'@'localhost' IDENTIFIED BY 'gonkgonh_edit';
+FLUSH PRIVILEGES;
+\q
+```
+
+使用 tidebit 登入
+```
+sudo mysql -u tidebit -p
+```
+
+#### 6. 移除MariaDB資料庫
+Step 1：備份資料庫資料。
+```=shell
+mkdir ~/DB-backup
+```
+備份全部資料
+```=shell
+sudo mysqldump --all-databases -u root -p > /home/$USER/DB-backup/backup.sql
+```
+備份部份資料
+```=shell
+sudo mysqldump -u <資料庫使用者名稱> -p <資料庫名稱> > /home/$USER/DB-backup/backup.sql
+```
+Step 2：查看MariaDB資料庫版本和執行狀態：
+```=shell
+sudo systemctl status mariadb
+```
+Step 3：停止MariaDB服務。
+```=shell
+sudo systemctl stop mariadb
+```
+Step 4：執行『purge』指令從系統移除MariaDB相關套件，移除過程中會再跟你確認是否需要移除所有資料庫的資料，選擇『Yes』進行移除。
+```=shell
+sudo apt-get purge "mariadb*" -y
+```
+Step 5：執行『autoremove』指令來移除MariaDB殘留的相關配置檔案：
+```=shell
+sudo apt-get autoremove -ysudo apt-get autoremove -y
+```
+Step 6：再次查看MariaDB狀態，應該可以看到『service could not be found』找不到服務訊息。
+```=shell
+sudo systemctl status mariadb
+```
+
+
+#### 常用指令
+```=shell
+$ sudo systemctl enable mariadb         // 開機自動啟動服務
+$ sudo systemctl start mariadb          // 啟動服務
+$ sudo systemctl stop mariadb           // 停止服務
+$ sudo systemctl restart mariadb        // 重新啟動服務
+$ sudo systemctl status mariadb         // 查看服務狀態
+```
+#### Reference
+[維基百科 - MariaDB](https://zh.wikipedia.org/wiki/MariaDB)
+[MariaDB官方網站](https://mariadb.org/)
+[MariaDB unix_socket 說明](https://mariadb.com/kb/en/authentication-plugin-unix-socket/)
+[Debian/Ubuntu 環境安裝 MariaDB 資料庫伺服器](https://www.kjnotes.com/devtools/109)
+
+#### reading list
+[MariaDB 使用方式](https://blog.gtwang.org/linux/centos-7-install-mariadb-mysql-server-tutorial/)
