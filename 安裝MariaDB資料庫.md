@@ -148,6 +148,8 @@ The connection information for a DB instance includes its endpoint, port, and a 
 then create user with this host:
 ```=shell
 CREATE USER 'tidebitstaging'@'ec2-54-180-120-237.ap-northeast-2.compute.amazonaws.com' IDENTIFIED BY 'tidebitstaging';
+GRANT ALL PRIVILEGES ON tidebitstaging.* TO 'tidebitstaging'@'ec2-54-180-120-237.ap-northeast-2.compute.amazonaws.com' IDENTIFIED BY 'tidebitstaging';
+FLUSH PRIVILEGES;
 ```
 on Node.js
 ```=javascript
