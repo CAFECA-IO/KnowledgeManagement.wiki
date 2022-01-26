@@ -129,10 +129,6 @@ FLUSH PRIVILEGES;
 \q
 ```
 
-使用 tidebit 登入
-```
-sudo mysql -u tidebit -p
-```
 ##### 刪除USER
 step 1: revoke privileges
 ```
@@ -147,8 +143,11 @@ The connection information for a DB instance includes its endpoint, port, and a 
 
 then create user with this host:
 ```=shell
+// CREATE USER
 CREATE USER 'tidebitstaging'@'ec2-54-180-120-237.ap-northeast-2.compute.amazonaws.com' IDENTIFIED BY 'tidebitstaging';
+// GRANT PRIVILEGES
 GRANT ALL PRIVILEGES ON tidebitstaging.* TO 'tidebitstaging'@'ec2-54-180-120-237.ap-northeast-2.compute.amazonaws.com' IDENTIFIED BY 'tidebitstaging';
+// FLUSH PRIVILEGES
 FLUSH PRIVILEGES;
 ```
 on Node.js
@@ -245,12 +244,12 @@ $ sudo systemctl restart mariadb        // 重新啟動服務
 $ sudo systemctl status mariadb         // 查看服務狀態
 ```
 #### Reference
-[維基百科 - MariaDB](https://zh.wikipedia.org/wiki/MariaDB)
-[MariaDB官方網站](https://mariadb.org/)
-[MariaDB unix_socket 說明](https://mariadb.com/kb/en/authentication-plugin-unix-socket/)
-[Debian/Ubuntu 環境安裝 MariaDB 資料庫伺服器](https://www.kjnotes.com/devtools/109)
+* [維基百科 - MariaDB](https://zh.wikipedia.org/wiki/MariaDB)
+* [MariaDB官方網站](https://mariadb.org/)
+* [MariaDB unix_socket 說明](https://mariadb.com/kb/en/authentication-plugin-unix-socket/)
+* [Debian/Ubuntu 環境安裝 MariaDB 資料庫伺服器](https://www.kjnotes.com/devtools/109)
+* [Connection Pools with MariaDB Connector/Node.js (Promise API)](https://mariadb.com/docs/clients/mariadb-connectors/connector-nodejs/promise/connection-pools/)
 
 #### reading list
-[MariaDB 使用方式](https://blog.gtwang.org/linux/centos-7-install-mariadb-mysql-server-tutorial/)
-[Connection Pools with MariaDB Connector/Node.js (Promise API)](https://mariadb.com/docs/clients/mariadb-connectors/connector-nodejs/promise/connection-pools/)
-[Anonymous Accounts](https://mariadb.com/kb/en/create-user/#anonymous-accounts)
+* [MariaDB 使用方式](https://blog.gtwang.org/linux/centos-7-install-mariadb-mysql-server-tutorial/)
+* [Anonymous Accounts](https://mariadb.com/kb/en/create-user/#anonymous-accounts)
