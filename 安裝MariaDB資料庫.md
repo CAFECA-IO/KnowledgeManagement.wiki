@@ -59,15 +59,47 @@ ex: 使用 root 登入
 ```
 sudo mysql -u root -p
 ```
+[optional] 修改 root 密碼
+```
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'new password';
+```
 
 #### 5. 建立一個新的資料庫
 ```=shell
+DROP DATABASE IF EXISTS <資料庫名稱>;
 CREATE DATABASE <資料庫名稱>;
+```
+ex:
+```=shell
+DROP DATABASE IF EXISTS tidebitstaging;
+CREATE DATABASE tidebitstaging;
+```
+#### 6. 建立USER
+```=shell
 CREATE USER <資料庫使用者名稱>@localhost IDENTIFIED BY '<密碼>';
+```
+##### USER Host 設置
+```=shell
+```
+##### 查看 USER
+```=shell
+SELECT User FROM mysql.user;
+SELECT User, Host FROM mysql.user WHERE Host <> 'localhost';
+```
+#### 7. 設定USER 權限
+
+##### 全部權限
+```=shell
 GRANT ALL PRIVILEGES ON <資料庫名稱>.* TO <資料庫使用者名稱>@localhost IDENTIFIED BY '<密碼>';
 FLUSH PRIVILEGES;
 \q
 ```
+##### 權限選項
+##### 看 USER 有哪些權限
+```=shell
+SHOW GRANTS FOR '<username>'@'<userhost>';
+```
+##### revoke USER 權限
 
 ex:
 ```shell=
