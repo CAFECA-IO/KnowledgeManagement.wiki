@@ -55,7 +55,7 @@ sudo mysql_secure_installation
 ```
 sudo mysql -u <資料庫使用者名稱> -p
 ```
-ex: 使用 root 登入
+##### 使用 root 登入MariaDB
 ```
 sudo mysql -u root -p
 ```
@@ -142,8 +142,64 @@ step 2: 刪除USER
 ```
 DROP USER '<username>'@'<host>';
 ```
+#### 6. [MariaDB on aws ubuntu for Remote Client Access](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToMariaDBInstance.html)
+The connection information for a DB instance includes its endpoint, port, and a valid database user, such as the master user. For example, suppose that an endpoint value is ec2-54-180-120-237.ap-northeast-2.compute.amazonaws.com.
 
-#### 6. 移除MariaDB資料庫
+then create user with this host:
+```=shell
+CREATE USER 'tidebitstaging'@'ec2-54-180-120-237.ap-northeast-2.compute.amazonaws.com' IDENTIFIED BY 'tidebitstaging';
+```
+on Node.js
+```=javascript
+const mariadb = require('mariadb');
+const pool = mariadb.createPool({
+     host: 'ec2-54-180-120-237.ap-northeast-2.compute.amazonaws.com', 
+     user:'tidebitstaging', 
+     password: 'tidebitstaging',
+     database: "tidebitstaging",
+     connectionLimit: 5
+});
+async function main() {
+   let conn;
+
+   try {
+      conn = await fetchConn();
+
+      // Use Connection
+      var rows = await get_contacts(conn);
+      for (i = 0, len = rows.length; i < len; i++) {
+         console.log("Total connections: ", pool.totalConnections());
+         console.log("Active connections: ", pool.activeConnections());
+         console.log("Idle connections: ", pool.idleConnections());
+
+         console.log(`${rows[i].first_name} ${rows[i].last_name} <${rows[i].email}>`);
+      }
+   } catch (err) {
+      // Manage Errors
+      console.log(err);
+   } finally {
+      // Close Connection
+      if (conn) conn.end();
+   }
+}
+
+// Fetch Connection
+async function fetchConn() {
+   let conn = await pool.getConnection();
+   console.log("Total connections: ", pool.totalConnections());
+   console.log("Active connections: ", pool.activeConnections());
+   console.log("Idle connections: ", pool.idleConnections());
+   return conn;
+}
+
+//Get list of contacts
+async function get_contacts(conn) {
+   return await conn.query("SELECT first_name, last_name, email FROM test.contacts");
+}
+main();
+```
+
+#### 7. 移除MariaDB資料庫
 Step 1：備份資料庫資料。
 ```=shell
 mkdir ~/DB-backup
