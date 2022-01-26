@@ -76,10 +76,18 @@ CREATE DATABASE tidebitstaging;
 ```
 #### 6. 建立USER
 ```=shell
-CREATE USER <資料庫使用者名稱>@<userhost> IDENTIFIED BY '<密碼>';
+CREATE USER <資料庫使用者名稱>@<host> IDENTIFIED BY '<密碼>';
+CREATE USER IF NOT EXISTS <資料庫使用者名稱>@<host> IDENTIFIED BY '<密碼>';
+CREATE USER OR REPLACE <資料庫使用者名稱>@<host> IDENTIFIED BY '<密碼>';
 ```
 ##### USER Host 設置
+如果未提供host，則假定為“%”。
+
+- 主機名匹配不區分大小寫。 主機名可以匹配域名或 IP 地址。 使用“localhost”作為主機名以僅允許本地客戶端連接。
+- 可以使用網絡掩碼來匹配使用“base_ip/netmask”作為主機名的 IP 地址範圍。 如果以下條件為真，則 IP 地址為 ip_addr 的用戶將被允許連接：
+ex:
 ```=shell
+CREATE USER 'maria'@'247.150.130.0/255.255.255.0';
 ```
 ##### 查看 USER
 ```=shell
@@ -90,13 +98,13 @@ SELECT User, Host FROM mysql.user WHERE Host <> 'localhost';
 
 ##### 全部權限
 ```=shell
-GRANT ALL PRIVILEGES ON <資料庫名稱>.* TO <資料庫使用者名稱>@<userhost> IDENTIFIED BY '<密碼>';
+GRANT ALL PRIVILEGES ON <資料庫名稱>.* TO <資料庫使用者名稱>@<host> IDENTIFIED BY '<密碼>';
 FLUSH PRIVILEGES;
 \q
 ```
 ##### 設置 user 有某一 Database 全部 Data 及 Structure 權限
 ```
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES, CREATE VIEW, EVENT, TRIGGER, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EXECUTE ON <資料庫名稱>.* TO <資料庫使用者名稱>@<userhost> IDENTIFIED BY '<密碼>';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES, CREATE VIEW, EVENT, TRIGGER, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EXECUTE ON <資料庫名稱>.* TO <資料庫使用者名稱>@<host> IDENTIFIED BY '<密碼>';
 FLUSH PRIVILEGES;
 ```
 ##### 權限級別
@@ -110,11 +118,13 @@ FLUSH PRIVILEGES;
 
 ##### 看 USER 有哪些權限
 ```=shell
-SHOW GRANTS FOR '<username>'@'<userhost>';
+SHOW GRANTS;
+SHOW GRANTS FOR CURRENT_USER;
+SHOW GRANTS FOR '<username>'@'<host>';
 ```
 ##### revoke USER 權限
 ```shell=
-REVOKE ALL PRIVILEGES, GRANT OPTION FROM '<username>'@'<userhost>';
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM '<username>'@'<host>';
 FLUSH PRIVILEGES;
 \q
 ```
@@ -126,11 +136,11 @@ sudo mysql -u tidebit -p
 ##### 刪除USER
 step 1: revoke privileges
 ```
-REVOKE ALL PRIVILEGES, GRANT OPTION FROM '<username>'@'<userhost>';
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM '<username>'@'<host>';
 ```
 step 2: 刪除USER
 ```
-DROP USER '<username>'@'<userhost>';
+DROP USER '<username>'@'<host>';
 ```
 
 #### 6. 移除MariaDB資料庫
@@ -184,3 +194,4 @@ $ sudo systemctl status mariadb         // 查看服務狀態
 
 #### reading list
 [MariaDB 使用方式](https://blog.gtwang.org/linux/centos-7-install-mariadb-mysql-server-tutorial/)
+[Connection Pools with MariaDB Connector/Node.js (Promise API)](https://mariadb.com/docs/clients/mariadb-connectors/connector-nodejs/promise/connection-pools/)
