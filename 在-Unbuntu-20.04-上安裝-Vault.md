@@ -27,3 +27,31 @@ make dev
 ```shell=
 vault server -dev
 ```
+* Copy and run the export VAULT_ADDR ... command from the terminal output. This will configure the Vault client to talk to the dev server.
+```shell=
+export VAULT_ADDR='http://127.0.0.1:8200'
+```
+* save **Root Token** value displayed in the terminal output somewhere.
+
+## Step 4: Login with token
+Launch a new terminal session.
+```shell=
+vault login <token_value>
+```
+
+### Token authentication
+Create a new token.
+```shell=
+vault token create
+```
+The token is created and the output describes this token a table of keys and values. This token is a child of the root token, and by default, it inherits the policies from its parent. Token is the core authentication method. You can use the generated token to login with Vault.
+
+When a token is no longer needed it can be revoked.
+
+Revoke the first token you created.
+Create a new token.
+```shell=
+vault token revoke <token_value>
+```
+
+
