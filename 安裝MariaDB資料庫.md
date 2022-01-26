@@ -76,7 +76,7 @@ CREATE DATABASE tidebitstaging;
 ```
 #### 6. 建立USER
 ```=shell
-CREATE USER <資料庫使用者名稱>@localhost IDENTIFIED BY '<密碼>';
+CREATE USER <資料庫使用者名稱>@<userhost> IDENTIFIED BY '<密碼>';
 ```
 ##### USER Host 設置
 ```=shell
@@ -86,26 +86,35 @@ CREATE USER <資料庫使用者名稱>@localhost IDENTIFIED BY '<密碼>';
 SELECT User FROM mysql.user;
 SELECT User, Host FROM mysql.user WHERE Host <> 'localhost';
 ```
-#### 7. 設定USER 權限
+#### 7. [設定USER 權限](https://mariadb.com/kb/en/grant/#syntax)
 
 ##### 全部權限
 ```=shell
-GRANT ALL PRIVILEGES ON <資料庫名稱>.* TO <資料庫使用者名稱>@localhost IDENTIFIED BY '<密碼>';
+GRANT ALL PRIVILEGES ON <資料庫名稱>.* TO <資料庫使用者名稱>@<userhost> IDENTIFIED BY '<密碼>';
 FLUSH PRIVILEGES;
 \q
 ```
-##### 權限選項
+##### 設置 user 有某一 Database 全部 Data 及 Structure 權限
+```
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, CREATE TEMPORARY TABLES, CREATE VIEW, EVENT, TRIGGER, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EXECUTE ON <資料庫名稱>.* TO <資料庫使用者名稱>@<userhost> IDENTIFIED BY '<密碼>';
+FLUSH PRIVILEGES;
+```
+##### 權限級別
+權限可以全局設置，針對整個數據庫、針對table或routine，或者針對table中的各個column。某些權限只能設置在某些級別。
+* 使用 *.* 為 priv_level 授予全局權限 priv_type。全局權限包括管理數據庫和管理用戶帳戶的權限，以及所有表、函數和過程的權限。全局權限存儲在 mysql.user 表中。
+* 數據庫權限 priv_type 使用 db_name.* 授予 priv_level，或者僅使用 * 來使用默認數據庫。數據庫權限包括創建表和函數的權限，以及數據庫中所有表、函數和過程的權限。數據庫權限存儲在 mysql.db 表中。
+* 表權限 priv_type 使用 db_name.tbl_name 授予 priv_level，或僅使用 tbl_name 指定默認數據庫中的表。 TABLE 關鍵字是可選的。表權限包括選擇和更改表中數據的能力。可以為各個列授予某些表權限。
+* 通過為 priv_level 指定一個表並在特權類型之後提供一個列列表來授予列權限 priv_type。它們允許您準確控制用戶可以選擇和更改表中的哪些列。
+* 函數權限 priv_type 使用 FUNCTION db_name.routine_name 授予 priv_level，或者僅使用 FUNCTIONroutine_name 來指定默認數據庫中的函數。
+* 過程權限 priv_type 使用 PROCEDURE db_name.routine_name 授予 priv_level，或者僅使用 PROCEDUREroutine_name 來指定默認數據庫中的過程。過程權限 priv_type 使用 PROCEDURE db_name.routine_name 授予 priv_level，或者僅使用 PROCEDUREroutine_name 來指定默認數據庫中的過程。
+
 ##### 看 USER 有哪些權限
 ```=shell
 SHOW GRANTS FOR '<username>'@'<userhost>';
 ```
 ##### revoke USER 權限
-
-ex:
 ```shell=
-CREATE DATABASE TIDEBIT
-CREATE USER 'tidebit'@'localhost' IDENTIFIED BY 'gonkgonh_edit';
-GRANT ALL PRIVILEGES ON TIDEBIT.* TO 'tidebit'@'localhost' IDENTIFIED BY 'gonkgonh_edit';
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM '<username>'@'<userhost>';
 FLUSH PRIVILEGES;
 \q
 ```
@@ -113,6 +122,15 @@ FLUSH PRIVILEGES;
 使用 tidebit 登入
 ```
 sudo mysql -u tidebit -p
+```
+##### 刪除USER
+step 1: revoke privileges
+```
+REVOKE ALL PRIVILEGES, GRANT OPTION FROM '<username>'@'<userhost>';
+```
+step 2: 刪除USER
+```
+DROP USER '<username>'@'<userhost>';
 ```
 
 #### 6. 移除MariaDB資料庫
