@@ -195,3 +195,4 @@ $ sudo systemctl status mariadb         // 查看服務狀態
 #### reading list
 [MariaDB 使用方式](https://blog.gtwang.org/linux/centos-7-install-mariadb-mysql-server-tutorial/)
 [Connection Pools with MariaDB Connector/Node.js (Promise API)](https://mariadb.com/docs/clients/mariadb-connectors/connector-nodejs/promise/connection-pools/)
+[Anonymous Accounts](https://mariadb.com/kb/en/create-user/#anonymous-accounts)
