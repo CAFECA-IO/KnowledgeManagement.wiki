@@ -70,3 +70,7 @@ cd [project name]
 rails server
 ```
 
+### Reference
+* [Rails](https://guides.rubyonrails.org/v7.0/getting_started.html)
+* [gorails](https://gorails.com/setup/osx/11-big-sur)
+
